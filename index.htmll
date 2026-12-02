@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jessy AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 18px;
+    }
+    h1 { color: #a78bfa; }
+    select, textarea, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 9px;
+      border: none;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    textarea { min-height: 120px; }
+    button {
+      background: #8b5cf6;
+      color: white;
+      font-weight: bold;
+    }
+    #result {
+      background: #334155;
+      padding: 15px;
+      margin-top: 18px;
+      border-radius: 9px;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ JESSY AI</h1>
+    <p>Your smart business assistant</p>
+
+    <select id="feature">
+      <option>Social Media Captions</option>
+      <option>Customer Service Replies</option>
+      <option>English to Twi Translation</option>
+      <option>Business Advertisements</option>
+    </select>
+
+    <textarea id="message"
+      placeholder="Tell Jessy AI what you need..."></textarea>
+
+    <button onclick="generate()">Generate</button>
+
+    <div id="result">
+      Your result will appear here.
+    </div>
+  </div>
+
+  <script>
+    function generate() {
+      const feature =
+        document.getElementById("feature").value;
+      const message =
+        document.getElementById("message").value.trim();
+      const result =
+        document.getElementById("result");
+
+      if (!message) {
+        result.textContent = "Please enter your request.";
+        return;
+      }
+
+      result.textContent =
+        "Jessy AI demo\n\nFeature: " + feature +
+        "\nYour request: " + message +
+        "\n\nYour website is working! The AI connection will be added next.";
+    }
+  </script>
+</body>
+</html>
